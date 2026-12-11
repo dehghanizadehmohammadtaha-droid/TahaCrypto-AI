@@ -38,9 +38,20 @@ class MainActivity : Activity() {
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    super.onCreate(savedInstanceState)
+
+    try {
         createInterface()
         loadPrices()
+    } catch (e: Throwable) {
+        val error = TextView(this)
+        error.setBackgroundColor(Color.BLACK)
+        error.setTextColor(Color.RED)
+        error.textSize = 16f
+        error.setPadding(24, 40, 24, 24)
+        error.text = "TAHA CRYPTO ERROR\n\n${e.javaClass.name}\n${e.message}"
+        setContentView(error)
+    }
     }
 
     private fun createInterface() {
