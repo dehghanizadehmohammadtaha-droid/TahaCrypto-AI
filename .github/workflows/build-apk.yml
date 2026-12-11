@@ -32,6 +32,17 @@ jobs:
       - name: Install Android components
         run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Validate Manifest
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          path = "app/src/main/AndroidManifest.xml"
+          with open(path, encoding="utf-8") as f:
+              print(f.read())
+          ET.parse(path)
+          print("MANIFEST XML IS VALID")
+          PY
+
       - name: Build APK
         run: gradle assembleDebug
 
