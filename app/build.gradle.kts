@@ -1,5 +1,6 @@
 
 plugins {
+id("org.jetbrains.kotlin.plugin.compose")
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
