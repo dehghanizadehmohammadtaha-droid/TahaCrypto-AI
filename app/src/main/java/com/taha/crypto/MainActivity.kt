@@ -1,4 +1,3 @@
-
 package com.taha.crypto
 
 import android.app.Activity
@@ -43,16 +42,12 @@ class MainActivity : Activity() {
 
     private lateinit var page: LinearLayout
     private lateinit var status: TextView
-    private lateinit var numberFormat: NumberFormat
+    private val numberFormat = NumberFormat.getNumberInstance(Locale.US)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        numberFormat = NumberFormat.getNumberInstance(Locale.US)
-
         window.statusBarColor = bg
         window.navigationBarColor = bg
-
         buildApp()
         loadMarket()
     }
@@ -95,16 +90,13 @@ class MainActivity : Activity() {
         scroll.isFillViewport = true
         scroll.addView(page)
 
-        root.addView(
-            scroll,
-            LinearLayout.LayoutParams(-1, 0, 1f)
-        )
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
         val nav = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
             setPadding(8, 8, 8, 12)
-            background = rounded(panel, 18)
+            background = rounded(panel, 18f)
         }
 
         nav.addView(navButton("⌂\nخانه", "home"))
@@ -166,7 +158,7 @@ class MainActivity : Activity() {
         return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(17, 16, 17, 16)
-            background = rounded(panel, 18)
+            background = rounded(panel, 18f)
         }
     }
 
@@ -178,10 +170,7 @@ class MainActivity : Activity() {
 
     private fun addSpace(height: Int = 12) {
         val space = TextView(this)
-        page.addView(
-            space,
-            LinearLayout.LayoutParams(1, height)
-        )
+        page.addView(space, LinearLayout.LayoutParams(1, height))
     }
 
     private fun showHome() {
@@ -193,24 +182,12 @@ class MainActivity : Activity() {
 
         val connection = makeCard()
         addText(connection, "وضعیت اتصال", 12f, muted)
-        status = addText(
-            connection,
-            "در حال بررسی سرور...",
-            17f,
-            gold,
-            true
-        )
+        status = addText(connection, "در حال بررسی سرور...", 17f, gold, true)
         addCard(connection)
 
         val stats = makeCard()
         addText(stats, "ارزهای دریافت‌شده", 12f, muted)
-        addText(
-            stats,
-            "${market.size} / ${coins.size}",
-            27f,
-            gold,
-            true
-        )
+        addText(stats, "${market.size} / ${coins.size}", 27f, gold, true)
         addCard(stats)
 
         addText(page, "ارزهای منتخب", 18f, white, true)
@@ -263,14 +240,8 @@ class MainActivity : Activity() {
 
         val card = makeCard()
         addText(card, "گزارش آموزشی", 16f, gold, true)
-        addSpaceIn(card, 10)
-
-        addText(
-            card,
-            analysisText,
-            13f,
-            white
-        )
+        card.addView(TextView(this), LinearLayout.LayoutParams(1, 10))
+        addText(card, analysisText, 13f, white)
         addCard(card)
 
         val button = Button(this).apply {
@@ -290,19 +261,12 @@ class MainActivity : Activity() {
         )
     }
 
-    private fun addSpaceIn(container: LinearLayout, height: Int) {
-        container.addView(
-            TextView(this),
-            LinearLayout.LayoutParams(1, height)
-        )
-    }
-
     private fun addCoinRow(coin: Coin) {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(15, 15, 15, 15)
-            background = rounded(panel, 15)
+            background = rounded(panel, 15f)
         }
 
         val left = LinearLayout(this).apply {
@@ -312,10 +276,7 @@ class MainActivity : Activity() {
         addText(left, coin.symbol, 16f, white, true)
         addText(left, "${coin.symbol} / USDT", 10f, muted)
 
-        row.addView(
-            left,
-            LinearLayout.LayoutParams(0, -2, 1f)
-        )
+        row.addView(left, LinearLayout.LayoutParams(0, -2, 1f))
 
         val right = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -384,9 +345,7 @@ class MainActivity : Activity() {
                         val response =
                             requestJson("/api/price?symbol=$symbol")
 
-                        val data = response.optJSONObject("price")
-                            ?: continue
-
+                        val data = response.optJSONObject("price") ?: continue
                         val price = data.optDouble("price", 0.0)
                         val change = data.optDouble("change", 0.0)
 
@@ -404,10 +363,8 @@ class MainActivity : Activity() {
                         "home" -> {
                             showHome()
                             status.text =
-                                if (market.isNotEmpty())
-                                    "● اتصال برقرار است"
-                                else
-                                    "● داده‌ای دریافت نشد"
+                                if (market.isNotEmpty()) "● اتصال برقرار است"
+                                else "● داده‌ای دریافت نشد"
                             status.setTextColor(
                                 if (market.isNotEmpty()) green else red
                             )
