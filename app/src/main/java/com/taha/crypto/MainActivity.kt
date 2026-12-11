@@ -1,6 +1,7 @@
 package com.taha.crypto
 
 import android.os.Bundle
+import com.taha.crypto.ui.MarketScreen
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -80,7 +81,7 @@ fun TahaCryptoApp() {
             item {
                 when (selectedTab) {
                     0 -> HomeScreen()
-                    1 -> PlaceholderScreen("بازار ارزهای دیجیتال")
+                    1 -> MarketScreen()
                     2 -> PlaceholderScreen("مرکز تحلیل بازار")
                     3 -> PlaceholderScreen("تنظیمات برنامه")
                 }
