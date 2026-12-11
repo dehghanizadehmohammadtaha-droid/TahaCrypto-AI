@@ -1,4 +1,3 @@
-
 package com.taha.crypto
 
 import android.app.Activity
@@ -23,7 +22,6 @@ class MainActivity : Activity() {
 
     private val bg = Color.rgb(7, 9, 15)
     private val panel = Color.rgb(19, 23, 34)
-    private val panel2 = Color.rgb(27, 31, 45)
     private val gold = Color.rgb(232, 190, 100)
     private val green = Color.rgb(62, 210, 145)
     private val purple = Color.rgb(163, 120, 255)
@@ -47,7 +45,8 @@ class MainActivity : Activity() {
     private var market = mutableListOf<Coin>()
     private var currentPage = "home"
     private var selectedCoin: Coin? = null
-    private var analysisText = "برای دریافت گزارش جدید، دکمه تحلیل را انتخاب کن."
+    private var analysisText =
+        "برای دریافت گزارش آموزشی، دکمه تحلیل را انتخاب کن."
     private var history = mutableListOf<String>()
 
     private lateinit var page: LinearLayout
@@ -105,7 +104,11 @@ class MainActivity : Activity() {
         return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(17, 16, 17, 16)
-            background = rounded(panel, 20f, Color.rgb(39, 43, 55))
+            background = rounded(
+                panel,
+                20f,
+                Color.rgb(39, 43, 55)
+            )
         }
     }
 
@@ -263,7 +266,9 @@ class MainActivity : Activity() {
 
         hero.addView(text("TAHA AI MARKET", 11f, gold, true))
         hero.addView(space(12))
-        hero.addView(text("بازار رو هوشمندانه بررسی کن", 19f, white, true))
+        hero.addView(
+            text("بازار رو هوشمندانه بررسی کن", 19f, white, true)
+        )
         hero.addView(space(7))
         hero.addView(
             text(
@@ -298,12 +303,19 @@ class MainActivity : Activity() {
 
         val stat1 = card()
         stat1.addView(text("ارزهای دریافت‌شده", 10f, muted))
-        countText = text("${market.size} / ${coins.size}", 25f, gold, true)
+        countText = text(
+            "${market.size} / ${coins.size}",
+            25f,
+            gold,
+            true
+        )
         stat1.addView(countText)
 
         val stat2 = card()
         stat2.addView(text("گزارش‌های این نشست", 10f, muted))
-        stat2.addView(text("${history.size}", 25f, purple, true))
+        stat2.addView(
+            text("${history.size}", 25f, purple, true)
+        )
 
         stats.addView(
             stat1,
@@ -324,7 +336,13 @@ class MainActivity : Activity() {
         page.addView(space(10))
 
         if (market.isEmpty()) {
-            page.addView(text("در انتظار دریافت اطلاعات بازار...", 12f, muted))
+            page.addView(
+                text(
+                    "در انتظار دریافت اطلاعات بازار...",
+                    12f,
+                    muted
+                )
+            )
         } else {
             market.take(5).forEach { addCoinRow(it) }
         }
@@ -344,9 +362,16 @@ class MainActivity : Activity() {
         title("بازار ارزها", "بررسی قیمت و تغییرات ارزهای منتخب")
 
         val summary = card()
-        summary.addView(text("تعداد ارزهای دریافت‌شده", 11f, muted))
         summary.addView(
-            text("${market.size} / ${coins.size}", 27f, gold, true)
+            text("تعداد ارزهای دریافت‌شده", 11f, muted)
+        )
+        summary.addView(
+            text(
+                "${market.size} / ${coins.size}",
+                27f,
+                gold,
+                true
+            )
         )
         addCard(summary)
 
@@ -356,7 +381,11 @@ class MainActivity : Activity() {
 
         if (market.isEmpty()) {
             page.addView(
-                text("هنوز اطلاعاتی دریافت نشده است.", 13f, muted)
+                text(
+                    "هنوز اطلاعاتی دریافت نشده است.",
+                    13f,
+                    muted
+                )
             )
         } else {
             market.forEach { addCoinRow(it) }
@@ -390,7 +419,7 @@ class MainActivity : Activity() {
 
         right.addView(
             text(
-                "$" + numberFormat.format(coin.price),
+                "\$" + numberFormat.format(coin.price),
                 15f,
                 white,
                 true
@@ -429,7 +458,7 @@ class MainActivity : Activity() {
         box.addView(text("قیمت فعلی", 12f, muted))
         box.addView(
             text(
-                "$" + numberFormat.format(coin.price),
+                "\$" + numberFormat.format(coin.price),
                 29f,
                 gold,
                 true
@@ -439,7 +468,11 @@ class MainActivity : Activity() {
         box.addView(
             text(
                 "تغییر ثبت‌شده: " +
-                    String.format(Locale.US, "%+.2f%%", coin.change),
+                    String.format(
+                        Locale.US,
+                        "%+.2f%%",
+                        coin.change
+                    ),
                 14f,
                 if (coin.change >= 0) green else red,
                 true
@@ -451,7 +484,13 @@ class MainActivity : Activity() {
         info.addView(text("اطلاعات دارایی", 15f, white, true))
         info.addView(space(10))
         info.addView(text("نماد: ${coin.symbol}", 13f, muted))
-        info.addView(text("جفت معاملاتی: ${coin.symbol}/USDT", 13f, muted))
+        info.addView(
+            text(
+                "جفت اطلاعاتی: ${coin.symbol}/USDT",
+                13f,
+                muted
+            )
+        )
         info.addView(space(8))
         info.addView(
             text(
@@ -470,7 +509,10 @@ class MainActivity : Activity() {
 
     private fun showAnalysis() {
         page.removeAllViews()
-        title("مرکز هوش مصنوعی", "TAHA CRYPTO ANALYSIS ENGINE")
+        title(
+            "مرکز هوش مصنوعی",
+            "TAHA CRYPTO ANALYSIS ENGINE"
+        )
 
         val hero = card().apply {
             background = rounded(
@@ -480,13 +522,17 @@ class MainActivity : Activity() {
             )
         }
 
-        hero.addView(text("✦  AI MARKET REPORT", 11f, purple, true))
+        hero.addView(
+            text("✦  AI MARKET REPORT", 11f, purple, true)
+        )
         hero.addView(space(9))
-        hero.addView(text("گزارش تحلیلی بازار", 19f, white, true))
+        hero.addView(
+            text("گزارش تحلیلی بازار", 19f, white, true)
+        )
         hero.addView(space(6))
         hero.addView(
             text(
-                "گزارش موتور تحلیل متصل به ربات شخصی تو",
+                "گزارش آموزشی بر اساس داده‌های دریافتی بازار",
                 11f,
                 muted
             )
@@ -496,9 +542,7 @@ class MainActivity : Activity() {
         val report = card()
         report.addView(text("آخرین گزارش", 15f, gold, true))
         report.addView(space(12))
-        report.addView(
-            text(analysisText, 13f, white)
-        )
+        report.addView(text(analysisText, 13f, white))
         addCard(report)
 
         button("✦  دریافت گزارش جدید", purple) {
@@ -511,7 +555,7 @@ class MainActivity : Activity() {
 
         page.addView(
             text(
-                "گزارش‌ها برای آموزش و شناخت بازار هستند و توصیه خرید یا فروش محسوب نمی‌شوند.",
+                "این گزارش برای آموزش و شناخت بازار است و توصیه خرید یا فروش نیست.",
                 11f,
                 muted
             )
@@ -520,17 +564,29 @@ class MainActivity : Activity() {
 
     private fun showHistory() {
         page.removeAllViews()
-        title("تاریخچه", "گزارش‌های دریافت‌شده در این نشست")
+        title(
+            "تاریخچه",
+            "گزارش‌های دریافت‌شده در این نشست"
+        )
 
         if (history.isEmpty()) {
             page.addView(
-                text("هنوز گزارشی دریافت نشده است.", 13f, muted)
+                text(
+                    "هنوز گزارشی دریافت نشده است.",
+                    13f,
+                    muted
+                )
             )
         } else {
             history.asReversed().forEachIndexed { index, item ->
                 val box = card()
                 box.addView(
-                    text("گزارش ${history.size - index}", 13f, gold, true)
+                    text(
+                        "گزارش ${history.size - index}",
+                        13f,
+                        gold,
+                        true
+                    )
                 )
                 box.addView(space(8))
                 box.addView(text(item, 12f, white))
@@ -551,7 +607,9 @@ class MainActivity : Activity() {
         val about = card()
         about.addView(text("درباره برنامه", 16f, gold, true))
         about.addView(space(10))
-        about.addView(text("TAHA CRYPTO", 15f, white, true))
+        about.addView(
+            text("TAHA CRYPTO", 15f, white, true)
+        )
         about.addView(text("Ultimate Edition", 11f, purple))
         about.addView(space(8))
         about.addView(
@@ -564,7 +622,9 @@ class MainActivity : Activity() {
         addCard(about)
 
         val server = card()
-        server.addView(text("آدرس سرور محلی", 13f, white, true))
+        server.addView(
+            text("آدرس سرور محلی", 13f, white, true)
+        )
         server.addView(space(8))
         server.addView(text(api, 12f, green))
         addCard(server)
@@ -578,7 +638,6 @@ class MainActivity : Activity() {
             showHome()
         }
     }
-
     private fun requestJson(path: String): JSONObject {
         val connection =
             URL("$api$path").openConnection() as HttpURLConnection
@@ -594,9 +653,11 @@ class MainActivity : Activity() {
                 connection.inputStream
             } else {
                 connection.errorStream
-            }
+            } ?: throw Exception("پاسخی از سرور دریافت نشد")
 
-            val response = stream.bufferedReader().use { it.readText() }
+            val response = stream.bufferedReader().use {
+                it.readText()
+            }
 
             if (code !in 200..299) {
                 throw Exception("HTTP $code")
@@ -615,7 +676,8 @@ class MainActivity : Activity() {
 
                 runOnUiThread {
                     if (currentPage == "home") {
-                        connectionText.text = "● اتصال برقرار است"
+                        connectionText.text =
+                            "● اتصال برقرار است"
                         connectionText.setTextColor(green)
                     } else {
                         Toast.makeText(
@@ -649,16 +711,22 @@ class MainActivity : Activity() {
                         val response =
                             requestJson("/api/price?symbol=$symbol")
 
-                        val data = response.optJSONObject("price")
-                            ?: continue
+                        val data =
+                            response.optJSONObject("price")
+                                ?: continue
 
-                        val price = data.optDouble("price", 0.0)
-                        val change = data.optDouble("change", 0.0)
+                        val price =
+                            data.optDouble("price", 0.0)
+                        val change =
+                            data.optDouble("change", 0.0)
 
                         if (price > 0) {
-                            result.add(Coin(symbol, price, change))
+                            result.add(
+                                Coin(symbol, price, change)
+                            )
                         }
                     } catch (_: Exception) {
+                        // خطای یک ارز مانع دریافت بقیه ارزها نمی‌شود.
                     }
                 }
 
@@ -669,10 +737,11 @@ class MainActivity : Activity() {
                         "home" -> {
                             showHome()
                             connectionText.text =
-                                if (market.isNotEmpty())
+                                if (market.isNotEmpty()) {
                                     "● اتصال برقرار است"
-                                else
+                                } else {
                                     "● داده‌ای دریافت نشد"
+                                }
 
                             connectionText.setTextColor(
                                 if (market.isNotEmpty()) green else red
@@ -694,7 +763,8 @@ class MainActivity : Activity() {
                 runOnUiThread {
                     if (currentPage == "home") {
                         showHome()
-                        connectionText.text = "اتصال برقرار نشد"
+                        connectionText.text =
+                            "اتصال برقرار نشد"
                         connectionText.setTextColor(red)
                     } else if (currentPage == "market") {
                         showMarket()
@@ -702,4 +772,177 @@ class MainActivity : Activity() {
 
                     Toast.makeText(
                         this,
-                        "سرور Te
+                        "خطا در دریافت اطلاعات سرور",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+    }
+
+    private fun loadAnalysis() {
+        if (market.isEmpty()) {
+            analysisText =
+                "ابتدا اطلاعات بازار را دریافت کن و دوباره گزارش بگیر."
+
+            showAnalysis()
+            return
+        }
+
+        analysisText = "در حال بررسی اطلاعات بازار..."
+        showAnalysis()
+
+        thread {
+            try {
+                val sorted = market.sortedByDescending {
+                    it.change
+                }
+
+                val strongest = sorted.first()
+                val weakest = sorted.last()
+
+                val average = market.map {
+                    it.change
+                }.average()
+
+                val positiveCount = market.count {
+                    it.change > 0
+                }
+
+                val negativeCount = market.count {
+                    it.change < 0
+                }
+
+                val report = buildString {
+                    append("گزارش آموزشی بازار\n\n")
+
+                    append(
+                        "تعداد دارایی‌های بررسی‌شده: ${market.size}\n"
+                    )
+
+                    append(
+                        "تعداد تغییرات مثبت: $positiveCount\n"
+                    )
+
+                    append(
+                        "تعداد تغییرات منفی: $negativeCount\n\n"
+                    )
+
+                    append("بیشترین تغییر مثبت در فهرست:\n")
+                    append(
+                        "${strongest.symbol}: " +
+                            String.format(
+                                Locale.US,
+                                "%+.2f%%",
+                                strongest.change
+                            )
+                    )
+
+                    append("\n\nکمترین تغییر در فهرست:\n")
+                    append(
+                        "${weakest.symbol}: " +
+                            String.format(
+                                Locale.US,
+                                "%+.2f%%",
+                                weakest.change
+                            )
+                    )
+
+                    append("\n\nمیانگین تغییر ارزهای بررسی‌شده:\n")
+                    append(
+                        String.format(
+                            Locale.US,
+                            "%+.2f%%",
+                            average
+                        )
+                    )
+
+                    append(
+                        "\n\nاین اعداد فقط وضعیت داده‌های فعلی را توصیف می‌کنند. " +
+                            "برای نتیجه‌گیری باید بازه زمانی، حجم معاملات " +
+                            "و روند تاریخی نیز بررسی شوند."
+                    )
+
+                    append(
+                        "\n\nاین گزارش سیگنال معاملاتی یا توصیه خریدوفروش نیست."
+                    )
+                }
+
+                runOnUiThread {
+                    analysisText = report
+                    history.add(report)
+
+                    if (currentPage == "analysis") {
+                        showAnalysis()
+                    }
+                }
+            } catch (e: Exception) {
+                runOnUiThread {
+                    analysisText =
+                        "دریافت گزارش ناموفق بود.\n" +
+                            (e.message ?: "خطای اتصال")
+
+                    if (currentPage == "analysis") {
+                        showAnalysis()
+                    }
+                }
+            }
+        }
+    }
+
+    private inner class MiniChart(
+        context: android.content.Context,
+        private val lineColor: Int
+    ) : View(context) {
+
+        private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        private val values = floatArrayOf(
+            0.42f, 0.48f, 0.39f, 0.55f,
+            0.51f, 0.63f, 0.57f, 0.72f,
+            0.66f, 0.78f, 0.70f, 0.86f
+        )
+
+        override fun onDraw(canvas: Canvas) {
+            super.onDraw(canvas)
+
+            if (width <= 0 || height <= 0) return
+
+            val padding = 8f
+            val chartWidth = width - padding * 2
+            val chartHeight = height - padding * 2
+
+            val path = Path()
+
+            values.forEachIndexed { index, value ->
+                val x = padding +
+                    chartWidth * index / (values.size - 1)
+
+                val y = padding +
+                    chartHeight * (1f - value)
+
+                if (index == 0) {
+                    path.moveTo(x, y)
+                } else {
+                    path.lineTo(x, y)
+                }
+            }
+
+            paint.color = lineColor
+            paint.strokeWidth = 3.5f
+            paint.style = Paint.Style.STROKE
+            paint.strokeCap = Paint.Cap.ROUND
+            paint.strokeJoin = Paint.Join.ROUND
+
+            canvas.drawPath(path, paint)
+
+            val lastValue = values.last()
+            val lastX = padding + chartWidth
+            val lastY = padding +
+                chartHeight * (1f - lastValue)
+
+            paint.style = Paint.Style.FILL
+            canvas.drawCircle(lastX, lastY, 5f, paint)
+        }
+    }
+}
