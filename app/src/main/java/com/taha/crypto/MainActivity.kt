@@ -289,12 +289,12 @@ class MainActivity : Activity() {
         }
 
         scroll.addView(
-            page,
-            ScrollView.LayoutParams(
-                -1,
-                -2
-            )
-        )
+    page,
+    android.widget.ScrollView.LayoutParams(
+        android.widget.ScrollView.LayoutParams.MATCH_PARENT,
+        android.widget.ScrollView.LayoutParams.WRAP_CONTENT
+    )
+)
 
         root.addView(
             scroll,
@@ -2254,9 +2254,10 @@ class MainActivity : Activity() {
 
             try {
 
+                
                 val response = requestJson(
                     "/api/price?symbol=$symbol"
-                )
+                ) ?: throw Exception("سرور پاسخ نداد")
 
                 val data = response.optJSONObject("price")
                     ?: throw Exception("ساختار پاسخ قیمت نامعتبر است")
@@ -2274,6 +2275,7 @@ class MainActivity : Activity() {
                 if (newPrice <= 0) {
                     throw Exception("قیمت معتبر دریافت نشد")
                 }
+
 
                 runOnUiThread {
 
